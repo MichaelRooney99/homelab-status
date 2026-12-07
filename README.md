@@ -16,6 +16,7 @@ A React dashboard that pulls live data from four different monitoring sources ru
 |Proxmox Nodes|Prometheus (`node_exporter`)|Per-node up/down, CPU, memory|
 |Proxmox API|Proxmox REST API|Cluster-reported node status, uptime|
 |Power|Prometheus (`nut_exporter`)|UPS status, battery runtime, load|
+|Environment|Prometheus (ESP32 rack sensor, `rack_sensor` job)|Sensor reachability drives status; temperature and pressure shown as metadata|
 |Zabbix|Zabbix JSON-RPC|Agent-reported host availability|
 
 Each service also shows a 90-day uptime history where a real data source exists for it — see [Uptime history](#uptime-history) below for what "where a real data source exists" actually means.
@@ -71,7 +72,7 @@ This README covers what you need to actually run the thing. The deeper reasoning
 homelab-status/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                   ← client tests/lint/build + proxy tests, zero secrets
+│       └── ci.yml                   ← client tests/lint/build + proxy tests; on a push to main, a final job triggers the deploy webhook (the only job that uses secrets)
 ├── fixtures/
 │   └── parity/                      ← shared test data, sibling to client/ and proxy/
 │       ├── overall-status.json
