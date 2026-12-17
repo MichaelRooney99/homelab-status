@@ -19,7 +19,9 @@ import type { StatusPage } from '../services/types'
 // data depending on timing. Leaving a 5s gap means the cached data is
 // always considered "fresh enough" between scheduled refetches, and a
 // remount never triggers an extra unscheduled request.
-//
+
+//Test
+
 // retry: 2 (not the TanStack default of 3, not 0) — enough to survive a
 // single transient blip against real infrastructure without extending a
 // genuine outage's time-to-first-error by too many retry/backoff cycles.
